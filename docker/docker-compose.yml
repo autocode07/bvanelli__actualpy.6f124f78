@@ -1,0 +1,10 @@
+# Use this script to initialize a local actual server. It serves as the target to test basic functionality of the API.
+services:
+  actual:
+    container_name: actual
+    image: docker.io/actualbudget/actual-server:25.2.0
+    ports:
+      - '5006:5006'
+    volumes:
+      - ./actual-data:/data
+    restart: unless-stopped
