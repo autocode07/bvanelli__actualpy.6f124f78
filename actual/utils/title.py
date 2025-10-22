@@ -179,7 +179,6 @@ def replace_func(m: re.Match):
     if not parsed_match:
         return m.group(0)
     if not forced:
-        full_lower = (lower or "") + (rest or "")
         if full_lower in lower_case_set:
             return parsed_match
     return (lead or "") + (lower or forced or "").upper() + (rest or "")
