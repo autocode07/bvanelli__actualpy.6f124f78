@@ -88,9 +88,9 @@ class Actual(ActualServer):
         self._file: RemoteFileListDTO | None = None
         self._data_dir = pathlib.Path(data_dir) if data_dir else None
         self.engine = None
-        self._session: Session | None = None
+        self._session: None | Session = None
         self._client: HULC_Client | None = None
-        self._meta: MetaData | None = None  # stores the metadata loaded from remote
+        self._meta: None | MetaData = None  # stores the metadata loaded from remote
         # set the correct file
         if file:
             self.set_file(file)
