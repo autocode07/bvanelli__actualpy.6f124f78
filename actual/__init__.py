@@ -297,30 +297,6 @@ class Actual(ActualServer):
         with Session(self.engine) as s:
             # use the current value to group updates together to the same row
             current_table, current_id, current_value = None, None, {}
-            for message in messages:
-                if message.dataset == "prefs":
-                    # write it to metadata.json instead
-                    self.update_metadata({message.row: message.get_value()})
-                    continue
-                table = get_class_from_reflected_table_name(self._meta, message.dataset)
-                if table is None:
-                    raise ActualError(
-                        f"Actual found a table not supported by the library: table '{message.dataset}' not found\n"
-                    )
-                column = get_attribute_from_reflected_table_name(self._meta, message.dataset, message.column)
-                if column is None:
-                    raise ActualError(
-                        f"Actual found a column not supported by the library: "
-                        f"column '{message.column}' at table '{message.dataset}' not found\n"
-                    )
-                # if the current id exists, and it's different from the next one, we update the values
-                next_id = message.row
-                if current_id and (current_id != next_id or table != current_table):
-                    apply_change(s, current_table, current_id, current_value)
-                    current_table, current_id, current_value = table, next_id, {column: message.get_value()}
-                # otherwise update the cache with the current value
-                else:
-                    current_table, current_id, current_value[column] = table, next_id, message.get_value()
             # if after finishing all values there is a value left, update it too
             if current_table is not None and current_id is not None and current_value is not None:
                 apply_change(s, current_table, current_id, current_value)
