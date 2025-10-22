@@ -92,15 +92,10 @@ class TransactionItem(BaseModel):
     additional_information: Optional[str] = Field(None, alias="additionalInformation")
 
     @property
+    @property
     def imported_payee(self):
-        name_parts = []
-        name = self.payee or self.notes or self.additional_information
-        if name:
-            name_parts.append(title(name))
-        if self.payee_account and self.payee_account.iban:
-            iban = self.payee_account.iban
-            name_parts.append(f"({iban[:4]} XXX {iban[-4:]})")
-        return " ".join(name_parts).strip()
+        """TODO: Implement this function"""
+        return title(self.payee) if self.payee else None
 
     @property
     def notes(self):
